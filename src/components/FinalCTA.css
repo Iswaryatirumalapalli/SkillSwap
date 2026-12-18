@@ -1,0 +1,195 @@
+.final-cta-section {
+  position: relative;
+  padding: 80px 24px 120px;
+  z-index: 10;
+}
+
+.final-cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.final-cta-card {
+  position: relative;
+  padding: 90px 40px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 50%, rgba(14, 45, 65, 0.85) 0%, rgba(6, 19, 31, 0.95) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(72, 201, 255, 0.3);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(0, 229, 212, 0.2);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Ambient Center Orb */
+.cta-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 212, 0.3) 0%, rgba(16, 191, 179, 0.1) 50%, transparent 75%);
+  filter: blur(50px);
+  pointer-events: none;
+  animation: ctaOrbBreathe 6s ease-in-out infinite alternate;
+}
+
+/* Curved light arcs */
+.cta-light-arcs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cta-arc {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(72, 201, 255, 0.18);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.arc-1 {
+  width: 720px;
+  height: 380px;
+  border-color: rgba(0, 229, 212, 0.2);
+}
+
+.arc-2 {
+  width: 950px;
+  height: 520px;
+}
+
+/* Floating skill pills */
+.cta-floating-skill-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 100px;
+  background: rgba(10, 30, 43, 0.85);
+  border: 1px solid rgba(72, 201, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  animation: floatPill 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.pill-label {
+  font-family: var(--font-heading);
+  font-size: 12px;
+}
+
+/* Content */
+.cta-content-wrapper {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: clamp(38px, 4.8vw, 56px);
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* Light Mode Overrides for Final CTA */
+[data-theme="light"] .final-cta-card {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 252, 0.98) 100%);
+  border-color: var(--border-subtle);
+  box-shadow: 0 20px 50px rgba(11, 34, 54, 0.1), 0 0 35px rgba(0, 166, 153, 0.12);
+}
+
+[data-theme="light"] .cta-floating-skill-pill {
+  background: #FFFFFF;
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+  box-shadow: 0 6px 20px rgba(11, 34, 54, 0.08);
+}
+
+[data-theme="light"] .cta-ambient-glow {
+  background: radial-gradient(circle, rgba(0, 166, 153, 0.2) 0%, rgba(10, 139, 128, 0.08) 50%, transparent 75%);
+}
+
+[data-theme="light"] .arc-1 {
+  border-color: rgba(0, 166, 153, 0.18);
+}
+
+[data-theme="light"] .arc-2 {
+  border-color: rgba(0, 119, 212, 0.12);
+}
+
+.cta-subtitle {
+  font-size: clamp(17px, 2vw, 21px);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-weight: 500;
+  max-width: 520px;
+}
+
+.cta-button-wrapper {
+  margin-top: 10px;
+}
+
+.cta-main-button {
+  padding: 18px 44px;
+  font-size: 17px;
+  border-radius: 14px;
+}
+
+.cta-btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.cta-main-button:hover .cta-btn-arrow {
+  transform: translateX(6px);
+}
+
+.cta-guarantee-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.note-sparkle {
+  color: var(--cyan-primary);
+}
+
+@keyframes ctaOrbBreathe {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.25; }
+  100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.45; }
+}
+
+@keyframes floatPill {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-12px); }
+}
+
+@media (max-width: 768px) {
+  .final-cta-card {
+    padding: 60px 20px;
+  }
+  .cta-floating-skill-pill {
+    display: none;
+  }
+}

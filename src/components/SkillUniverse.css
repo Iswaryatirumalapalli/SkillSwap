@@ -1,0 +1,311 @@
+.skill-universe-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.skill-universe-wrapper:active {
+  cursor: grabbing;
+}
+
+.universe-scene-3d {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+}
+
+/* Orbital Rings */
+.orbit-ring-plane {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(72, 201, 255, 0.22);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ring-outer {
+  width: 390px;
+  height: 210px;
+  box-shadow: 0 0 35px rgba(0, 229, 212, 0.08);
+  border-color: rgba(0, 229, 212, 0.25);
+}
+
+.ring-inner {
+  width: 270px;
+  height: 140px;
+  border: 1px solid rgba(72, 201, 255, 0.12);
+}
+
+.orbit-grid-disc {
+  position: absolute;
+  width: 340px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 229, 212, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Central Core */
+.central-core-node {
+  position: absolute;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.core-glow-sphere {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 212, 0.45) 0%, rgba(16, 191, 179, 0.15) 50%, transparent 75%);
+  filter: blur(15px);
+  animation: corePulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.core-inner-card {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(14, 45, 65, 0.95), rgba(6, 19, 31, 0.98));
+  border: 2px solid rgba(0, 229, 212, 0.5);
+  box-shadow: 
+    0 0 30px rgba(0, 229, 212, 0.35),
+    inset 0 0 20px rgba(0, 229, 212, 0.2);
+  text-align: center;
+  backdrop-filter: blur(16px);
+}
+
+.core-radar-ping {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 212, 0.4);
+  animation: radarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  pointer-events: none;
+}
+
+.core-icon-badge {
+  color: var(--cyan-primary);
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 6px var(--cyan-primary));
+}
+
+.core-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+}
+
+.core-subtitle {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--cyan-primary);
+  text-shadow: 0 0 8px rgba(0, 229, 212, 0.6);
+}
+
+.core-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+.indicator-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan-primary);
+  box-shadow: 0 0 6px var(--cyan-primary);
+}
+
+/* 3D Orbiting Nodes */
+.skill-node-3d {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+}
+
+.node-glass-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: rgba(8, 29, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(72, 201, 255, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.node-emoji {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.node-name {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.node-live-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(0, 229, 212, 0.15);
+  border: 1px solid rgba(0, 229, 212, 0.4);
+  color: var(--cyan-primary);
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.skill-node-3d:hover .node-glass-pill,
+.skill-node-3d.node-focused .node-glass-pill {
+  background: rgba(14, 45, 65, 0.95);
+  border-color: var(--cyan-primary);
+  box-shadow: 
+    0 0 25px rgba(0, 229, 212, 0.5),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+  transform: scale(1.08);
+}
+
+.node-ground-shadow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 229, 212, 0.3), transparent 70%);
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+/* Hint Badge */
+.universe-hint-badge {
+  position: absolute;
+  bottom: 0px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(6, 19, 31, 0.85);
+  border: 1px solid rgba(72, 201, 255, 0.15);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.hint-pulsar {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan-primary);
+  box-shadow: 0 0 6px var(--cyan-primary);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes corePulse {
+  0% { transform: scale(0.9); opacity: 0.35; }
+  100% { transform: scale(1.15); opacity: 0.6; }
+}
+
+@keyframes radarPing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 960px) {
+  .skill-universe-wrapper {
+    height: 420px;
+    max-width: 100%;
+  }
+  .universe-scene-3d {
+    width: 340px;
+    height: 340px;
+  }
+  .ring-outer {
+    width: 320px;
+    height: 180px;
+  }
+  .core-inner-card {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Light Mode Overrides for SkillUniverse */
+[data-theme="light"] .core-inner-card {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #E6F3FA);
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 30px rgba(0, 166, 153, 0.25), inset 0 0 20px rgba(0, 166, 153, 0.1);
+}
+
+[data-theme="light"] .node-glass-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--border-subtle);
+  box-shadow: 0 8px 24px rgba(11, 34, 54, 0.08);
+}
+
+[data-theme="light"] .skill-node-3d:hover .node-glass-pill,
+[data-theme="light"] .skill-node-3d.node-focused .node-glass-pill {
+  background: #FFFFFF;
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 25px rgba(0, 166, 153, 0.35), 0 12px 28px rgba(11, 34, 54, 0.12);
+}
+
+[data-theme="light"] .universe-hint-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] .ring-outer {
+  border-color: rgba(0, 166, 153, 0.2);
+}
+
+[data-theme="light"] .ring-inner {
+  border-color: rgba(0, 119, 212, 0.15);
+}

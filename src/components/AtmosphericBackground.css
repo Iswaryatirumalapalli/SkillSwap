@@ -1,0 +1,141 @@
+.atmospheric-bg-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-color: var(--bg-primary);
+}
+
+.atmospheric-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  opacity: 0.85;
+}
+
+/* Ambient Radial Orbs */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.28;
+  z-index: 1;
+}
+
+.orb-primary {
+  width: 650px;
+  height: 650px;
+  top: -150px;
+  right: -100px;
+  background: radial-gradient(circle, #00E5D4 0%, rgba(0, 229, 212, 0.05) 70%, transparent 100%);
+  animation: floatOrb 22s ease-in-out infinite alternate;
+}
+
+.orb-secondary {
+  width: 550px;
+  height: 550px;
+  bottom: 10%;
+  left: -120px;
+  background: radial-gradient(circle, #48C9FF 0%, rgba(72, 201, 255, 0.05) 70%, transparent 100%);
+  animation: floatOrbReverse 25s ease-in-out infinite alternate;
+}
+
+.orb-tertiary {
+  width: 480px;
+  height: 480px;
+  top: 45%;
+  right: 25%;
+  background: radial-gradient(circle, #10BFB3 0%, rgba(16, 191, 179, 0.04) 70%, transparent 100%);
+  opacity: 0.18;
+  animation: pulseOrb 18s ease-in-out infinite alternate;
+}
+
+/* Faint futuristic geometric grid lines */
+.ambient-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(72, 201, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(72, 201, 255, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 80%);
+  z-index: 1;
+}
+
+/* Subtle Vignette for depth */
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(6, 19, 31, 0.75) 100%);
+  z-index: 1;
+}
+
+/* Light Mode Overrides for Atmospheric Background */
+[data-theme="light"] .orb-primary {
+  background: radial-gradient(circle, #00A699 0%, rgba(0, 166, 153, 0.05) 70%, transparent 100%);
+  opacity: 0.16;
+}
+
+[data-theme="light"] .orb-secondary {
+  background: radial-gradient(circle, #0077D4 0%, rgba(0, 119, 212, 0.05) 70%, transparent 100%);
+  opacity: 0.14;
+}
+
+[data-theme="light"] .orb-tertiary {
+  background: radial-gradient(circle, #0A8B80 0%, rgba(10, 139, 128, 0.04) 70%, transparent 100%);
+  opacity: 0.12;
+}
+
+[data-theme="light"] .ambient-grid-overlay {
+  background-image: 
+    linear-gradient(rgba(0, 166, 153, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 166, 153, 0.045) 1px, transparent 1px);
+}
+
+[data-theme="light"] .ambient-vignette {
+  background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(227, 238, 246, 0.6) 100%);
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-60px, 80px) scale(1.1);
+  }
+  100% {
+    transform: translate(40px, -40px) scale(0.95);
+  }
+}
+
+@keyframes floatOrbReverse {
+  0% {
+    transform: translate(0, 0) scale(0.95);
+  }
+  50% {
+    transform: translate(70px, -60px) scale(1.12);
+  }
+  100% {
+    transform: translate(-30px, 50px) scale(1);
+  }
+}
+
+@keyframes pulseOrb {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0.22;
+  }
+}

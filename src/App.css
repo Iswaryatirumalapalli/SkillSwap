@@ -1,0 +1,74 @@
+/* App Level Layout & Global Toast */
+.home-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+main#main-content {
+  flex-grow: 1;
+  position: relative;
+  z-index: 5;
+}
+
+/* Global Floating Toast Notification */
+.global-toast-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--cyan-primary);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(0, 229, 212, 0.25);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 2000;
+  animation: slideToastIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+[data-theme="light"] .global-toast-notification {
+  box-shadow: 
+    0 12px 35px rgba(11, 34, 54, 0.16),
+    0 0 20px rgba(0, 166, 153, 0.2);
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-primary);
+}
+
+@keyframes slideToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .global-toast-notification {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    font-size: 13px;
+  }
+}
