@@ -152,6 +152,12 @@ Computer Science Student | Frontend Developer | AI & ML Enthusiast
 
 GitHub: [@Iswaryatirumalapalli](https://github.com/Iswaryatirumalapalli)
 
+## 🔗 Project Showcase
+
+Check out the project presentation and development journey on LinkedIn:
+
+👉 **[View SkillSwap on LinkedIn](https://lnkd.in/p/efVzm9p2)**
+
 ---
 
 <p align="center">
