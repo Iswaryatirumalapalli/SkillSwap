@@ -144,6 +144,12 @@ http://localhost:5173
 - User profiles and learning progress tracking.
 - Real-time peer matching and exchange management.
 
+## 🔗 Project Showcase
+
+Check out the project presentation and development journey on LinkedIn:
+
+👉 **[View SkillSwap on LinkedIn](https://lnkd.in/p/efVzm9p2)**
+
 ## 👩‍💻 Developed By
 
 **Iswarya T**
@@ -151,12 +157,6 @@ http://localhost:5173
 Computer Science Student | Frontend Developer | AI & ML Enthusiast
 
 GitHub: [@Iswaryatirumalapalli](https://github.com/Iswaryatirumalapalli)
-
-## 🔗 Project Showcase
-
-Check out the project presentation and development journey on LinkedIn:
-
-👉 **[View SkillSwap on LinkedIn](https://lnkd.in/p/efVzm9p2)**
 
 ---
 
